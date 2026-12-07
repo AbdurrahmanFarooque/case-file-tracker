@@ -1,0 +1,124 @@
+{
+    "realm": "case-file-tracker",
+    "enabled": true,
+    "sslRequired": "none",
+    "bruteForceProtected": true,
+    "registrationAllowed": false,
+    "roles": {
+        "realm": [
+            {
+                "name": "viewer",
+                "description": "Can look up files"
+            },
+            {
+                "name": "staff",
+                "description": "Can register and transfer files"
+            },
+            {
+                "name": "system_admin",
+                "description": "Administers locations, rules and corrections"
+            }
+        ]
+    },
+    "clients": [
+        {
+            "clientId": "case-file-tracker-web",
+            "name": "Case File Tracker web",
+            "enabled": true,
+            "publicClient": false,
+            "secret": "dev-only-secret-change-me",
+            "standardFlowEnabled": true,
+            "directAccessGrantsEnabled": false,
+            "implicitFlowEnabled": false,
+            "serviceAccountsEnabled": false,
+            "redirectUris": [
+                "http://localhost:3000/*"
+            ],
+            "webOrigins": [
+                "http://localhost:3000"
+            ],
+            "attributes": {
+                "pkce.code.challenge.method": "S256",
+                "post.logout.redirect.uris": "http://localhost:3000/*"
+            },
+            "protocolMappers": [
+                {
+                    "name": "api-audience",
+                    "protocol": "openid-connect",
+                    "protocolMapper": "oidc-audience-mapper",
+                    "config": {
+                        "included.custom.audience": "case-file-tracker-api",
+                        "access.token.claim": "true",
+                        "id.token.claim": "false"
+                    }
+                }
+            ]
+        }
+    ],
+    "users": [
+        {
+            "username": "viewer1",
+            "email": "viewer1@example.test",
+            "firstName": "Vera",
+            "lastName": "Viewer",
+            "enabled": true,
+            "emailVerified": true,
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "viewer1-dev",
+                    "temporary": false
+                }
+            ],
+            "realmRoles": ["default-roles-case-file-tracker", "viewer"]
+        },
+        {
+            "username": "staff1",
+            "email": "staff1@example.test",
+            "firstName": "Sam",
+            "lastName": "Staff",
+            "enabled": true,
+            "emailVerified": true,
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "staff1-dev",
+                    "temporary": false
+                }
+            ],
+            "realmRoles": ["default-roles-case-file-tracker", "staff"]
+        },
+        {
+            "username": "staff2",
+            "email": "staff2@example.test",
+            "firstName": "Sana",
+            "lastName": "Staff",
+            "enabled": true,
+            "emailVerified": true,
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "staff2-dev",
+                    "temporary": false
+                }
+            ],
+            "realmRoles": ["default-roles-case-file-tracker", "staff"]
+        },
+        {
+            "username": "admin1",
+            "email": "admin1@example.test",
+            "firstName": "Adi",
+            "lastName": "Admin",
+            "enabled": true,
+            "emailVerified": true,
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "admin1-dev",
+                    "temporary": false
+                }
+            ],
+            "realmRoles": ["default-roles-case-file-tracker", "system_admin"]
+        }
+    ]
+}
